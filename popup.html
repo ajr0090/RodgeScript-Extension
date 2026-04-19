@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>RodgeScript</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { width:380px; min-height:220px; margin:0; padding:16px; background:#0B1220; color:#F3F6FF; font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif; }
+    .header { display:flex; align-items:center; gap:10px; margin-bottom:4px; }
+    .logo { width:28px; height:28px; background:#2F6DF6; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fff; letter-spacing:-0.5px; flex-shrink:0; }
+    h2 { margin:0; font-size:15px; color:#F3F6FF; font-weight:700; }
+    .subtitle { font-size:11px; color:#9AA8BA; margin:0 0 14px 38px; }
+    .status { font-size:12px; padding:7px 10px; border-radius:7px; background:#172235; color:#9AA8BA; margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+    .status.recording { background:#0f2a1a; color:#4ade80; border:1px solid #166534; }
+    .status.done { background:#172235; color:#60a5fa; }
+    .status.error { background:#2a0f0f; color:#f87171; border:1px solid #7f1d1d; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#9AA8BA; flex-shrink:0; }
+    .dot.recording { background:#4ade80; animation:pulse 1s infinite; }
+    .dot.done { background:#60a5fa; }
+    .dot.error { background:#f87171; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .btn { width:100%; padding:9px 14px; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; margin-bottom:8px; transition:background 0.15s; }
+    .btn-record { background:#2F6DF6; color:#fff; }
+    .btn-record:hover:not(:disabled) { background:#255CE0; }
+    .btn-stop { background:#ef4444; color:#fff; }
+    .btn-stop:hover:not(:disabled) { background:#dc2626; }
+    .btn-download { background:#1A2536; border:1px solid #243044; color:#F3F6FF; }
+    .btn-download:hover:not(:disabled) { background:#243044; }
+    .btn:disabled { opacity:0.4; cursor:not-allowed; }
+    #downloadSection { display:none; }
+    .preview { background:#0d1a2b; border:1px solid #243044; border-radius:8px; padding:10px; font-size:10.5px; color:#9AA8BA; max-height:130px; overflow-y:auto; white-space:pre-wrap; font-family:'Courier New',monospace; margin-bottom:8px; line-height:1.5; }
+    .step-label { font-size:10px; color:#9AA8BA; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">RS</div>
+    <h2>RodgeScript</h2>
+  </div>
+  <p class="subtitle">Selenium Script Recorder</p>
+  <div class="status" id="status">
+    <div class="dot" id="statusDot"></div>
+    <span id="statusText">Ready to record</span>
+  </div>
+  <button class="btn btn-record" id="btnRecord">&#9679; Start Recording</button>
+  <button class="btn btn-stop" id="btnStop" disabled>&#9632; Stop Recording</button>
+  <div id="downloadSection">
+    <div class="step-label">Generated Java Selenium Script Preview</div>
+    <div class="preview" id="preview"></div>
+    <button class="btn btn-download" id="btnDownload">&#8595; Download Java Script (.java)</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
